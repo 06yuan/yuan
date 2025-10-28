@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>父母性别预测</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; }
+        .card { background: #f5f5f5; padding: 30px; border-radius: 10px; display: inline-block; }
+        button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+        #result { display: none; font-size: 24px; color: red; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>父母性别预测</h1>
+        <p>通过科学算法预测父母性别</p >
+        <div id="question-1">
+            <h3>问题1/4</h3>
+            <p>你想预测父亲还是母亲的性别？</p >
+            <button onclick="showQuestion(2)">父亲</button>
+            <button onclick="showQuestion(2)">母亲</button>
+        </div>
+        <div id="question-2" style="display: none;">
+            <h3>问题2/4</h3>
+            <p>你吃早餐了吗？</p >
+            <button onclick="showQuestion(3)">吃了</button>
+            <button onclick="showQuestion(3)">没吃</button>
+        </div>
+        <div id="question-3" style="display: none;">
+            <h3>问题3/4</h3>
+            <p>你吃午餐了吗？</p >
+            <button onclick="showQuestion(4)">吃了</button>
+            <button onclick="showQuestion(4)">没吃</button>
+        </div>
+        <div id="question-4" style="display: none;">
+            <h3>问题4/4</h3>
+            <p>你吃晚餐了吗？</p >
+            <button onclick="showLoading()">提交问卷</button>
+        </div>
+        <div id="loading" style="display: none;">
+            <h3>量子分析中，请稍候。。。</h3>
+        </div>
+        <div id="result">
+            <h2>预测结果</h2>
+            <p>结果：你的父亲是男性！</p >
+            <button onclick="resetQuiz()">重新开始</button>
+        </div>
+    </div>
+
+    <script>
+        function showQuestion(questionNum) {
+            // 隐藏所有问题
+            document.querySelectorAll('[id^="question-"]').forEach(el => el.style.display = 'none');
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('result').style.display = 'none';
+            // 显示当前问题
+            document.getElementById('question-' + questionNum).style.display = 'block';
+        }
+
+        function showLoading() {
+            document.getElementById('question-4').style.display = 'none';
+            document.getElementById('loading').style.display = 'block';
+            // 2秒后显示结果
+            setTimeout(showResult, 2000);
+        }
+
+        function showResult() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function resetQuiz() {
+            showQuestion(1);
+        }
+    </script>
+</body>
+</html>
